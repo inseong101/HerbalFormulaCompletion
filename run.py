@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Reproduce preprocessing and a shared training randomization for prediction and pair maps.
 
-Local setup: python -m pip install "matplotlib>=3.9,<4" "tqdm>=4.66,<5" "numba>=0.61,<0.68" "networkx>=3.4,<4"
+Local setup: python -m pip install -r requirements.txt
 Run: python run.py
 Training-only control after evaluation: python run.py --predictive-null-only --predictive-draws 20
 Generated tables and counts are written to work/.
@@ -40,6 +40,7 @@ import re
 import random
 import tarfile
 import unicodedata
+from importlib.metadata import version as package_version
 from collections import Counter, defaultdict
 from contextlib import contextmanager
 from itertools import combinations
@@ -48,6 +49,7 @@ from pathlib import Path
 import matplotlib as mpl
 mpl.use("Agg")
 import matplotlib.pyplot as plt
+import inflect
 from tqdm import tqdm
 
 
@@ -220,25 +222,47 @@ def cluster_ingredients(counts):
     return clustered_counts, clusters
 
 
+def singularize_ingredient_head(ingredient, inflector):
+    """Singularize the final ingredient head using English inflection rules."""
+    parts = ingredient.split("_")
+    if not parts or not parts[-1]:
+        return ingredient
+    singular = inflector.singular_noun(parts[-1])
+    if not singular or singular == parts[-1]:
+        return ingredient
+    parts[-1] = singular.replace(" ", "_")
+    return "_".join(parts)
+
+
 def remove_plurals(counts, clusters):
+    """Merge observed plural aliases into observed singular ingredient keys.
+
+    A morphology library proposes the singular form. The merge is applied only
+    when that singular key is also present in the observed vocabulary, matching
+    the original preprocessing rule while covering irregular forms such as
+    leaves -> leaf.
+    """
+    inflector = inflect.engine()
     deletions = []
+    mappings = []
     for ingredient, count in list(counts.items()):
         if not ingredient:
             deletions.append(ingredient)
-        elif ingredient.endswith("es") and ingredient[:-2] in counts:
-            singular = ingredient[:-2]
+            continue
+        singular = singularize_ingredient_head(ingredient, inflector)
+        if singular != ingredient and singular in counts:
             counts[singular] += count
             clusters[singular].extend(clusters[ingredient])
-            deletions.append(ingredient)
-        elif ingredient.endswith("s") and ingredient[:-1] in counts:
-            singular = ingredient[:-1]
-            counts[singular] += count
-            clusters[singular].extend(clusters[ingredient])
+            mappings.append({
+                "canonical_ingredient": singular,
+                "plural_ingredient": ingredient,
+                "training_occurrence_count": count,
+            })
             deletions.append(ingredient)
     for ingredient in deletions:
         del counts[ingredient]
         del clusters[ingredient]
-    return counts, clusters
+    return counts, clusters, mappings
 
 
 def write_csv(path, fields, rows):
@@ -272,7 +296,9 @@ def preprocess_food(layers, detections, output_dir, ingredient_threshold=10):
     for ingredient in BASE_WORDS:
         counts.setdefault(ingredient, 1)
     canonical_counts, clusters = cluster_ingredients(counts)
-    canonical_counts, clusters = remove_plurals(canonical_counts, clusters)
+    canonical_counts, clusters, plural_mappings = remove_plurals(
+        canonical_counts, clusters
+    )
     canonical_counts = {
         name: count for name, count in canonical_counts.items()
         if count >= ingredient_threshold
@@ -344,6 +370,12 @@ def preprocess_food(layers, detections, output_dir, ingredient_threshold=10):
         mapping_rows,
     )
     write_csv(
+        output_dir / "plural_normalization.csv",
+        ("canonical_ingredient", "plural_ingredient", "training_occurrence_count"),
+        sorted(plural_mappings,
+               key=lambda row: (row["canonical_ingredient"], row["plural_ingredient"])),
+    )
+    write_csv(
         output_dir / "unique_compositions.csv",
         ("composition_id", "weight", "ingredient_count", "ingredients",
          "example_recipe_id", "example_title", "example_partition"),
@@ -368,6 +400,8 @@ def preprocess_food(layers, detections, output_dir, ingredient_threshold=10):
         "excluded_by_final_eligibility": dropped,
         "canonical_ingredients": len(canonical_counts),
         "aliases": len(alias_to_canonical),
+        "plural_normalization_library": f"inflect {package_version('inflect')}",
+        "plural_mappings_merged": len(plural_mappings),
         "raw_valid_ingredient_occurrences_in_source_recipes": raw_occurrences,
         "mapped_ingredient_occurrences": mapped_occurrences,
         "mapping_coverage": mapped_occurrences / raw_occurrences,
@@ -1706,7 +1740,7 @@ def draw_relationship_map(displayed, cohorts, figures):
     positions=[];max_ratio=max(r['ratio'] for rows in displayed.values() for r in rows)
     with mpl.rc_context({'font.family':'sans-serif','font.sans-serif':['DejaVu Sans'],
             'font.size':8,'svg.fonttype':'none','svg.hashsalt':'HFC-ratio-atlas'}):
-        fig,axes=plt.subplots(1,2,figsize=(10.4,7.2), gridspec_kw={'width_ratios':[1.55,1]})
+        fig,axes=plt.subplots(1,2,figsize=(13.0,7.2), gridspec_kw={'width_ratios':[1.55,1]})
         panel_geometry=[]
         for ax,domain,title in zip(axes,('herbal','food'),('(A) Herbal','(B) Food')):
             rows=displayed[domain];graph,pos,height=relationship_positions(rows, wide=domain=='food')
@@ -1718,8 +1752,9 @@ def draw_relationship_map(displayed, cohorts, figures):
             labels={x:'\n'.join(textwrap.wrap(ingredient_display_name(x), width=14 if domain=='herbal' else 19,
                          break_long_words=False, break_on_hyphens=False)) for x in graph}
             if domain=='food':labels['baking_soda']='baking\nsoda'
+            label_fontsize = 7 if domain == 'food' else 8
             texts={name:ax.annotate(labels[name],pos[name],xytext=(0,0),
-                      textcoords='offset points',ha='center',va='center',fontsize=8,
+                      textcoords='offset points',ha='center',va='center',fontsize=label_fontsize,
                       annotation_clip=False) for name in graph}
             ax.set_xlim(-.65,15.9) if domain=='herbal' else ax.set_xlim(-.9,7.15)
             ax.set_ylim(-height-.2,.8);ax.axis('off');ax.set_title(title,loc='left',fontsize=11)
