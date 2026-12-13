@@ -1,0 +1,620 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="916.56pt" height="501.110281pt" viewBox="0 0 916.56 501.110281" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.9.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 501.110281
+L 916.56 501.110281
+L 916.56 0
+L 0 0
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="LineCollection_1">
+    <path d="M 300.727085 362.341208
+L 452.152443 362.341208
+" clip-path="url(#pd06260460d)" style="fill: none; stroke: #686868; stroke-width: 3.5"/>
+    <path d="M 102.585392 86.425453
+L 155.745359 86.425453
+" clip-path="url(#pd06260460d)" style="fill: none; stroke: #686868; stroke-width: 2.625"/>
+    <path d="M 102.585392 86.425453
+L 49.425426 86.425453
+" clip-path="url(#pd06260460d)" style="fill: none; stroke: #686868; stroke-width: 2.230769"/>
+    <path d="M 102.585392 86.425453
+L 49.425426 109.829022
+" clip-path="url(#pd06260460d)" style="fill: none; stroke: #686868; stroke-width: 1.90625"/>
+    <path d="M 102.585392 86.425453
+L 102.585392 63.021885
+" clip-path="url(#pd06260460d)" style="fill: none; stroke: #686868; stroke-width: 1.378906"/>
+    <path d="M 155.745359 86.425453
+L 102.585392 63.021885
+" clip-path="url(#pd06260460d)" style="fill: none; stroke: #686868; stroke-width: 1.678571"/>
+    <path d="M 216.959865 109.829022
+L 270.119832 109.829022
+" clip-path="url(#pd06260460d)" style="fill: none; stroke: #686868; stroke-width: 2.444444"/>
+    <path d="M 270.119832 109.829022
+L 270.119832 63.021885
+" clip-path="url(#pd06260460d)" style="fill: none; stroke: #686868; stroke-width: 1.585526"/>
+    <path d="M 384.494305 186.198561
+L 437.654271 209.60213
+" clip-path="url(#pd06260460d)" style="fill: none; stroke: #686868; stroke-width: 2.375"/>
+    <path d="M 437.654271 209.60213
+L 490.814237 186.198561
+" clip-path="url(#pd06260460d)" style="fill: none; stroke: #686868; stroke-width: 1.303571"/>
+    <path d="M 300.727085 414.075412
+L 452.152443 414.075412
+" clip-path="url(#pd06260460d)" style="fill: none; stroke: #686868; stroke-width: 2.107143"/>
+    <path d="M 384.494305 109.829022
+L 437.654271 86.425453
+" clip-path="url(#pd06260460d)" style="fill: none; stroke: #686868; stroke-width: 1.684211"/>
+    <path d="M 437.654271 86.425453
+L 384.494305 63.021885
+" clip-path="url(#pd06260460d)" style="fill: none; stroke: #686868; stroke-width: 1.427835"/>
+    <path d="M 437.654271 86.425453
+L 490.814237 63.021885
+" clip-path="url(#pd06260460d)" style="fill: none; stroke: #686868; stroke-width: 1.223684"/>
+    <path d="M 270.119832 63.021885
+L 323.279798 63.021885
+" clip-path="url(#pd06260460d)" style="fill: none; stroke: #686868; stroke-width: 1.480769"/>
+    <path d="M 216.959865 209.60213
+L 216.959865 162.794993
+" clip-path="url(#pd06260460d)" style="fill: none; stroke: #686868; stroke-width: 1.528226"/>
+    <path d="M 216.959865 209.60213
+L 323.279798 209.60213
+" clip-path="url(#pd06260460d)" style="fill: none; stroke: #686868; stroke-width: 1.397887"/>
+    <path d="M 216.959865 162.794993
+L 323.279798 209.60213
+" clip-path="url(#pd06260460d)" style="fill: none; stroke: #686868; stroke-width: 1.392857"/>
+    <path d="M 216.959865 309.375238
+L 270.119832 285.971669
+" clip-path="url(#pd06260460d)" style="fill: none; stroke: #686868; stroke-width: 1.461538"/>
+    <path d="M 270.119832 285.971669
+L 323.279798 262.5681
+" clip-path="url(#pd06260460d)" style="fill: none; stroke: #686868; stroke-width: 1.284439"/>
+    <path d="M 49.425426 414.075412
+L 200.850785 414.075412
+" clip-path="url(#pd06260460d)" style="fill: none; stroke: #686868; stroke-width: 1.423913"/>
+    <path d="M 323.279798 209.60213
+L 323.279798 162.794993
+" clip-path="url(#pd06260460d)" style="fill: none; stroke: #686868; stroke-width: 1.300305"/>
+    <path d="M 155.745359 262.5681
+L 102.585392 285.971669
+" clip-path="url(#pd06260460d)" style="fill: none; stroke: #686868; stroke-width: 1.397436"/>
+    <path d="M 102.585392 285.971669
+L 49.425426 309.375238
+" clip-path="url(#pd06260460d)" style="fill: none; stroke: #686868; stroke-width: 1.295455"/>
+    <path d="M 49.425426 362.341208
+L 200.850785 362.341208
+" clip-path="url(#pd06260460d)" style="fill: none; stroke: #686868; stroke-width: 1.361486"/>
+    <path d="M 49.425426 209.60213
+L 102.585392 186.198561
+" clip-path="url(#pd06260460d)" style="fill: none; stroke: #686868; stroke-width: 1.3"/>
+    <path d="M 102.585392 186.198561
+L 102.585392 162.794993
+" clip-path="url(#pd06260460d)" style="fill: none; stroke: #686868; stroke-width: 1.275862"/>
+    <path d="M 102.585392 186.198561
+L 155.745359 209.60213
+" clip-path="url(#pd06260460d)" style="fill: none; stroke: #686868; stroke-width: 1.212025"/>
+    <path d="M 490.814237 285.971669
+L 384.494305 309.375238
+" clip-path="url(#pd06260460d)" style="fill: none; stroke: #686868; stroke-width: 1.267717"/>
+    <path d="M 490.814237 285.971669
+L 384.494305 262.5681
+" clip-path="url(#pd06260460d)" style="fill: none; stroke: #686868; stroke-width: 1.257979"/>
+   </g>
+   <g id="PathCollection_1">
+    <defs>
+     <path id="m4f7525ca3c" d="M 0 2.5
+C 0.663008 2.5 1.29895 2.236584 1.767767 1.767767
+C 2.236584 1.29895 2.5 0.663008 2.5 0
+C 2.5 -0.663008 2.236584 -1.29895 1.767767 -1.767767
+C 1.29895 -2.236584 0.663008 -2.5 0 -2.5
+C -0.663008 -2.5 -1.29895 -2.236584 -1.767767 -1.767767
+C -2.236584 -1.29895 -2.5 -0.663008 -2.5 0
+C -2.5 0.663008 -2.236584 1.29895 -1.767767 1.767767
+C -1.29895 2.236584 -0.663008 2.5 0 2.5
+z
+" style="stroke: #444444; stroke-width: 0.7"/>
+    </defs>
+    <g clip-path="url(#pd06260460d)">
+     <use xlink:href="#m4f7525ca3c" x="300.727085" y="362.341208" style="fill: #ffffff; stroke: #444444; stroke-width: 0.7"/>
+     <use xlink:href="#m4f7525ca3c" x="452.152443" y="362.341208" style="fill: #ffffff; stroke: #444444; stroke-width: 0.7"/>
+     <use xlink:href="#m4f7525ca3c" x="102.585392" y="86.425453" style="fill: #ffffff; stroke: #444444; stroke-width: 0.7"/>
+     <use xlink:href="#m4f7525ca3c" x="155.745359" y="86.425453" style="fill: #ffffff; stroke: #444444; stroke-width: 0.7"/>
+     <use xlink:href="#m4f7525ca3c" x="216.959865" y="109.829022" style="fill: #ffffff; stroke: #444444; stroke-width: 0.7"/>
+     <use xlink:href="#m4f7525ca3c" x="270.119832" y="109.829022" style="fill: #ffffff; stroke: #444444; stroke-width: 0.7"/>
+     <use xlink:href="#m4f7525ca3c" x="384.494305" y="186.198561" style="fill: #ffffff; stroke: #444444; stroke-width: 0.7"/>
+     <use xlink:href="#m4f7525ca3c" x="437.654271" y="209.60213" style="fill: #ffffff; stroke: #444444; stroke-width: 0.7"/>
+     <use xlink:href="#m4f7525ca3c" x="49.425426" y="86.425453" style="fill: #ffffff; stroke: #444444; stroke-width: 0.7"/>
+     <use xlink:href="#m4f7525ca3c" x="300.727085" y="414.075412" style="fill: #ffffff; stroke: #444444; stroke-width: 0.7"/>
+     <use xlink:href="#m4f7525ca3c" x="452.152443" y="414.075412" style="fill: #ffffff; stroke: #444444; stroke-width: 0.7"/>
+     <use xlink:href="#m4f7525ca3c" x="49.425426" y="109.829022" style="fill: #ffffff; stroke: #444444; stroke-width: 0.7"/>
+     <use xlink:href="#m4f7525ca3c" x="384.494305" y="109.829022" style="fill: #ffffff; stroke: #444444; stroke-width: 0.7"/>
+     <use xlink:href="#m4f7525ca3c" x="437.654271" y="86.425453" style="fill: #ffffff; stroke: #444444; stroke-width: 0.7"/>
+     <use xlink:href="#m4f7525ca3c" x="102.585392" y="63.021885" style="fill: #ffffff; stroke: #444444; stroke-width: 0.7"/>
+     <use xlink:href="#m4f7525ca3c" x="270.119832" y="63.021885" style="fill: #ffffff; stroke: #444444; stroke-width: 0.7"/>
+     <use xlink:href="#m4f7525ca3c" x="216.959865" y="209.60213" style="fill: #ffffff; stroke: #444444; stroke-width: 0.7"/>
+     <use xlink:href="#m4f7525ca3c" x="216.959865" y="162.794993" style="fill: #ffffff; stroke: #444444; stroke-width: 0.7"/>
+     <use xlink:href="#m4f7525ca3c" x="323.279798" y="63.021885" style="fill: #ffffff; stroke: #444444; stroke-width: 0.7"/>
+     <use xlink:href="#m4f7525ca3c" x="216.959865" y="309.375238" style="fill: #ffffff; stroke: #444444; stroke-width: 0.7"/>
+     <use xlink:href="#m4f7525ca3c" x="270.119832" y="285.971669" style="fill: #ffffff; stroke: #444444; stroke-width: 0.7"/>
+     <use xlink:href="#m4f7525ca3c" x="384.494305" y="63.021885" style="fill: #ffffff; stroke: #444444; stroke-width: 0.7"/>
+     <use xlink:href="#m4f7525ca3c" x="49.425426" y="414.075412" style="fill: #ffffff; stroke: #444444; stroke-width: 0.7"/>
+     <use xlink:href="#m4f7525ca3c" x="200.850785" y="414.075412" style="fill: #ffffff; stroke: #444444; stroke-width: 0.7"/>
+     <use xlink:href="#m4f7525ca3c" x="323.279798" y="209.60213" style="fill: #ffffff; stroke: #444444; stroke-width: 0.7"/>
+     <use xlink:href="#m4f7525ca3c" x="155.745359" y="262.5681" style="fill: #ffffff; stroke: #444444; stroke-width: 0.7"/>
+     <use xlink:href="#m4f7525ca3c" x="102.585392" y="285.971669" style="fill: #ffffff; stroke: #444444; stroke-width: 0.7"/>
+     <use xlink:href="#m4f7525ca3c" x="49.425426" y="362.341208" style="fill: #ffffff; stroke: #444444; stroke-width: 0.7"/>
+     <use xlink:href="#m4f7525ca3c" x="200.850785" y="362.341208" style="fill: #ffffff; stroke: #444444; stroke-width: 0.7"/>
+     <use xlink:href="#m4f7525ca3c" x="490.814237" y="186.198561" style="fill: #ffffff; stroke: #444444; stroke-width: 0.7"/>
+     <use xlink:href="#m4f7525ca3c" x="323.279798" y="162.794993" style="fill: #ffffff; stroke: #444444; stroke-width: 0.7"/>
+     <use xlink:href="#m4f7525ca3c" x="49.425426" y="209.60213" style="fill: #ffffff; stroke: #444444; stroke-width: 0.7"/>
+     <use xlink:href="#m4f7525ca3c" x="102.585392" y="186.198561" style="fill: #ffffff; stroke: #444444; stroke-width: 0.7"/>
+     <use xlink:href="#m4f7525ca3c" x="49.425426" y="309.375238" style="fill: #ffffff; stroke: #444444; stroke-width: 0.7"/>
+     <use xlink:href="#m4f7525ca3c" x="323.279798" y="262.5681" style="fill: #ffffff; stroke: #444444; stroke-width: 0.7"/>
+     <use xlink:href="#m4f7525ca3c" x="102.585392" y="162.794993" style="fill: #ffffff; stroke: #444444; stroke-width: 0.7"/>
+     <use xlink:href="#m4f7525ca3c" x="490.814237" y="285.971669" style="fill: #ffffff; stroke: #444444; stroke-width: 0.7"/>
+     <use xlink:href="#m4f7525ca3c" x="384.494305" y="309.375238" style="fill: #ffffff; stroke: #444444; stroke-width: 0.7"/>
+     <use xlink:href="#m4f7525ca3c" x="384.494305" y="262.5681" style="fill: #ffffff; stroke: #444444; stroke-width: 0.7"/>
+     <use xlink:href="#m4f7525ca3c" x="490.814237" y="63.021885" style="fill: #ffffff; stroke: #444444; stroke-width: 0.7"/>
+     <use xlink:href="#m4f7525ca3c" x="155.745359" y="209.60213" style="fill: #ffffff; stroke: #444444; stroke-width: 0.7"/>
+    </g>
+   </g>
+   <g id="text_1">
+    <text style="font: 8px 'DejaVu Sans', sans-serif; text-anchor: middle" x="300.727085" y="352.868708" transform="rotate(-0 300.727085 352.868708)">Ostreae Testa</text>
+   </g>
+   <g id="text_2">
+    <text style="font: 8px 'DejaVu Sans', sans-serif" transform="translate(425.814318 344.213583)">Fossilia Ossis</text>
+    <text style="font: 8px 'DejaVu Sans', sans-serif" transform="translate(436.499943 353.171833)">Mastodi</text>
+   </g>
+   <g id="text_3">
+    <text style="font: 8px 'DejaVu Sans', sans-serif" transform="translate(90.562665 103.333251)">Cistanchis</text>
+    <text style="font: 8px 'DejaVu Sans', sans-serif" transform="translate(98.930165 112.291501)">Herba</text>
+   </g>
+   <g id="text_4">
+    <text style="font: 8px 'DejaVu Sans', sans-serif; text-anchor: middle" x="165.931182" y="99.914967" transform="rotate(-0 165.931182 99.914967)">Morindae Radix</text>
+   </g>
+   <g id="text_5">
+    <text style="font: 8px 'DejaVu Sans', sans-serif" transform="translate(194.032365 123.413397)">Terminaliae</text>
+    <text style="font: 8px 'DejaVu Sans', sans-serif" transform="translate(202.383615 132.371647)">Fructus</text>
+   </g>
+   <g id="text_6">
+    <text style="font: 8px 'DejaVu Sans', sans-serif" transform="translate(249.670457 123.413397)">Myristicae</text>
+    <text style="font: 8px 'DejaVu Sans', sans-serif" transform="translate(256.226707 132.371647)">Semen</text>
+   </g>
+   <g id="text_7">
+    <text style="font: 8px 'DejaVu Sans', sans-serif; text-anchor: middle" x="384.494305" y="176.726061" transform="rotate(-0 384.494305 176.726061)">Dianthi Herba</text>
+   </g>
+   <g id="text_8">
+    <text style="font: 8px 'DejaVu Sans', sans-serif; text-anchor: middle" x="437.654271" y="223.48963" transform="rotate(-0 437.654271 223.48963)">Akebiae Caulis</text>
+   </g>
+   <g id="text_9">
+    <text style="font: 8px 'DejaVu Sans', sans-serif" transform="translate(30.046051 68.297828)">Dendrobii</text>
+    <text style="font: 8px 'DejaVu Sans', sans-serif" transform="translate(37.339801 77.256078)">Caulis</text>
+   </g>
+   <g id="text_10">
+    <text style="font: 8px 'DejaVu Sans', sans-serif" transform="translate(281.874585 395.947787)">Sparganii</text>
+    <text style="font: 8px 'DejaVu Sans', sans-serif" transform="translate(283.407085 404.906037)">Rhizoma</text>
+   </g>
+   <g id="text_11">
+    <text style="font: 8px 'DejaVu Sans', sans-serif" transform="translate(431.726818 395.947787)">Curcumae</text>
+    <text style="font: 8px 'DejaVu Sans', sans-serif" transform="translate(434.832443 404.906037)">Rhizoma</text>
+   </g>
+   <g id="text_12">
+    <text style="font: 8px 'DejaVu Sans', sans-serif" transform="translate(22.650426 123.413397)">Cervi Parvum</text>
+    <text style="font: 8px 'DejaVu Sans', sans-serif" transform="translate(37.540426 132.371647)">Cornu</text>
+   </g>
+   <g id="text_13">
+    <text style="font: 8px 'DejaVu Sans', sans-serif; text-anchor: middle" x="384.494305" y="123.716522" transform="rotate(-0 384.494305 123.716522)">Euryales Semen</text>
+   </g>
+   <g id="text_14">
+    <text style="font: 8px 'DejaVu Sans', sans-serif" transform="translate(424.227358 103.333251)">Nelumbinis</text>
+    <text style="font: 8px 'DejaVu Sans', sans-serif" transform="translate(432.711108 112.291501)">Semen</text>
+   </g>
+   <g id="text_15">
+    <text style="font: 8px 'DejaVu Sans', sans-serif; text-anchor: middle" x="102.585392" y="53.549385" transform="rotate(-0 102.585392 53.549385)">Cuscutae Semen</text>
+   </g>
+   <g id="text_16">
+    <text style="font: 8px 'DejaVu Sans', sans-serif" transform="translate(250.666082 44.89426)">Psoraleae</text>
+    <text style="font: 8px 'DejaVu Sans', sans-serif" transform="translate(256.226707 53.85251)">Semen</text>
+   </g>
+   <g id="text_17">
+    <text style="font: 8px 'DejaVu Sans', sans-serif; text-anchor: middle" x="216.959865" y="223.48963" transform="rotate(-0 216.959865 223.48963)">Thujae Semen</text>
+   </g>
+   <g id="text_18">
+    <text style="font: 8px 'DejaVu Sans', sans-serif" transform="translate(192.439865 144.667368)">Hoelen Cum</text>
+    <text style="font: 8px 'DejaVu Sans', sans-serif" transform="translate(205.801115 153.625618)">Radix</text>
+   </g>
+   <g id="text_19">
+    <text style="font: 8px 'DejaVu Sans', sans-serif" transform="translate(305.612298 44.89426)">Foeniculi</text>
+    <text style="font: 8px 'DejaVu Sans', sans-serif" transform="translate(308.703548 53.85251)">Fructus</text>
+   </g>
+   <g id="text_20">
+    <text style="font: 8px 'DejaVu Sans', sans-serif" transform="translate(197.353615 322.656488)">Angelicae</text>
+    <text style="font: 8px 'DejaVu Sans', sans-serif" transform="translate(188.03049 331.614738)">Gigantis Radix</text>
+    <text style="font: 8px 'DejaVu Sans', sans-serif" transform="translate(207.59674 340.572988)">(tail)</text>
+   </g>
+   <g id="text_21">
+    <text style="font: 8px 'DejaVu Sans', sans-serif; text-anchor: middle" x="250.197332" y="274.599891" transform="rotate(-0 250.197332 274.599891)">Carthami Flos</text>
+   </g>
+   <g id="text_22">
+    <text style="font: 8px 'DejaVu Sans', sans-serif" transform="translate(364.723055 44.89426)">Dolichoris</text>
+    <text style="font: 8px 'DejaVu Sans', sans-serif" transform="translate(370.60118 53.85251)">Semen</text>
+   </g>
+   <g id="text_23">
+    <text style="font: 8px 'DejaVu Sans', sans-serif; text-anchor: middle" x="49.425426" y="404.602912" transform="rotate(-0 49.425426 404.602912)">Moschus</text>
+   </g>
+   <g id="text_24">
+    <text style="font: 8px 'DejaVu Sans', sans-serif; text-anchor: middle" x="200.850785" y="404.602912" transform="rotate(-0 200.850785 404.602912)">Cinnabaris</text>
+   </g>
+   <g id="text_25">
+    <text style="font: 8px 'DejaVu Sans', sans-serif; text-anchor: middle" x="323.279798" y="223.48963" transform="rotate(-0 323.279798 223.48963)">Zizyphi Semen</text>
+   </g>
+   <g id="text_26">
+    <text style="font: 8px 'DejaVu Sans', sans-serif" transform="translate(132.219734 244.440475)">Eucommiae</text>
+    <text style="font: 8px 'DejaVu Sans', sans-serif" transform="translate(142.533484 253.398725)">Cortex</text>
+   </g>
+   <g id="text_27">
+    <text style="font: 8px 'DejaVu Sans', sans-serif" transform="translate(88.187886 302.879467)">Achyranthis</text>
+    <text style="font: 8px 'DejaVu Sans', sans-serif" transform="translate(100.726011 311.837717)">Radix</text>
+   </g>
+   <g id="text_28">
+    <text style="font: 8px 'DejaVu Sans', sans-serif; text-anchor: middle" x="49.425426" y="376.228708" transform="rotate(-0 49.425426 376.228708)">Farfarae Flos</text>
+   </g>
+   <g id="text_29">
+    <text style="font: 8px 'DejaVu Sans', sans-serif; text-anchor: middle" x="200.850785" y="352.868708" transform="rotate(-0 200.850785 352.868708)">Asteris Radix</text>
+   </g>
+   <g id="text_30">
+    <text style="font: 8px 'DejaVu Sans', sans-serif" transform="translate(468.904862 168.070936)">Plantaginis</text>
+    <text style="font: 8px 'DejaVu Sans', sans-serif" transform="translate(476.921112 177.029186)">Semen</text>
+   </g>
+   <g id="text_31">
+    <text style="font: 8px 'DejaVu Sans', sans-serif" transform="translate(304.072298 144.667368)">Polygalae</text>
+    <text style="font: 8px 'DejaVu Sans', sans-serif" transform="translate(312.121048 153.625618)">Radix</text>
+   </g>
+   <g id="text_32">
+    <text style="font: 8px 'DejaVu Sans', sans-serif; text-anchor: middle" x="49.425426" y="223.48963" transform="rotate(-0 49.425426 223.48963)">Lonicerae Flos</text>
+   </g>
+   <g id="text_33">
+    <text style="font: 8px 'DejaVu Sans', sans-serif" transform="translate(110.342936 173.998936)">Forsythiae</text>
+    <text style="font: 8px 'DejaVu Sans', sans-serif" transform="translate(116.592311 182.957186)">Fructus</text>
+   </g>
+   <g id="text_34">
+    <text style="font: 8px 'DejaVu Sans', sans-serif" transform="translate(29.633551 322.353363)">Testudinis</text>
+    <text style="font: 8px 'DejaVu Sans', sans-serif" transform="translate(30.898551 331.311613)">Chinemis</text>
+    <text style="font: 8px 'DejaVu Sans', sans-serif" transform="translate(26.422926 340.269863)">Plastrum et</text>
+    <text style="font: 8px 'DejaVu Sans', sans-serif" transform="translate(32.727301 349.228113)">Carapax</text>
+   </g>
+   <g id="text_35">
+    <text style="font: 8px 'DejaVu Sans', sans-serif; text-anchor: middle" x="323.279798" y="253.0956" transform="rotate(-0 323.279798 253.0956)">Persicae Semen</text>
+   </g>
+   <g id="text_36">
+    <text style="font: 8px 'DejaVu Sans', sans-serif" transform="translate(72.864767 144.667368)">Phyllostachyos</text>
+    <text style="font: 8px 'DejaVu Sans', sans-serif" transform="translate(89.328517 153.625618)">Folium</text>
+   </g>
+   <g id="text_37">
+    <text style="font: 8px 'DejaVu Sans', sans-serif" transform="translate(461.824862 263.844044)">Hordei Fructus</text>
+    <text style="font: 8px 'DejaVu Sans', sans-serif" transform="translate(467.498612 272.802294)">Germinatus</text>
+   </g>
+   <g id="text_38">
+    <text style="font: 8px 'DejaVu Sans', sans-serif" transform="translate(367.474305 282.592488)">Crataegi</text>
+    <text style="font: 8px 'DejaVu Sans', sans-serif" transform="translate(369.918055 291.550738)">Fructus</text>
+    <text style="font: 8px 'DejaVu Sans', sans-serif" transform="translate(370.88118 300.508988)">(Flesh)</text>
+   </g>
+   <g id="text_39">
+    <text style="font: 8px 'DejaVu Sans', sans-serif" transform="translate(367.474305 244.440475)">Crataegi</text>
+    <text style="font: 8px 'DejaVu Sans', sans-serif" transform="translate(369.918055 253.398725)">Fructus</text>
+   </g>
+   <g id="text_40">
+    <text style="font: 8px 'DejaVu Sans', sans-serif; text-anchor: middle" x="490.814237" y="53.549385" transform="rotate(-0 490.814237 53.549385)">Coicis Semen</text>
+   </g>
+   <g id="text_41">
+    <text style="font: 8px 'DejaVu Sans', sans-serif; text-anchor: middle" x="155.745359" y="223.48963" transform="rotate(-0 155.745359 223.48963)">Arctii Fructus</text>
+   </g>
+   <g id="text_42">
+    <text style="font: 11px 'DejaVu Sans', sans-serif; text-anchor: start" x="4.32" y="12.678281" transform="rotate(-0 4.32 12.678281)">(A) Herbal</text>
+   </g>
+  </g>
+  <g id="axes_2">
+   <g id="LineCollection_2">
+    <path d="M 812.456655 89.820217
+L 723.463587 78.771232
+" clip-path="url(#pf0fa1798a3)" style="fill: none; stroke: #686868; stroke-width: 1.299642"/>
+    <path d="M 812.456655 89.820217
+L 723.463587 102.7107
+" clip-path="url(#pf0fa1798a3)" style="fill: none; stroke: #686868; stroke-width: 0.946835"/>
+    <path d="M 723.463587 78.771232
+L 723.463587 102.7107
+" clip-path="url(#pf0fa1798a3)" style="fill: none; stroke: #686868; stroke-width: 0.849292"/>
+    <path d="M 723.463587 78.771232
+L 684.635686 71.405242
+" clip-path="url(#pf0fa1798a3)" style="fill: none; stroke: #686868; stroke-width: 0.807811"/>
+    <path d="M 704.553895 367.620311
+L 630.517645 381.532587
+" clip-path="url(#pf0fa1798a3)" style="fill: none; stroke: #686868; stroke-width: 0.958189"/>
+    <path d="M 704.553895 367.620311
+L 630.517645 353.708036
+" clip-path="url(#pf0fa1798a3)" style="fill: none; stroke: #686868; stroke-width: 0.751679"/>
+    <path d="M 723.463587 102.7107
+L 828.161314 115.601183
+" clip-path="url(#pf0fa1798a3)" style="fill: none; stroke: #686868; stroke-width: 0.781623"/>
+    <path d="M 723.463587 102.7107
+L 692.054268 117.442681
+" clip-path="url(#pf0fa1798a3)" style="fill: none; stroke: #686868; stroke-width: 0.759602"/>
+    <path d="M 712.993814 207.41299
+L 674.644649 179.790527
+" clip-path="url(#pf0fa1798a3)" style="fill: none; stroke: #686868; stroke-width: 0.90147"/>
+    <path d="M 712.993814 207.41299
+L 765.342678 181.632024
+" clip-path="url(#pf0fa1798a3)" style="fill: none; stroke: #686868; stroke-width: 0.819904"/>
+    <path d="M 712.993814 207.41299
+L 634.470518 201.888497
+" clip-path="url(#pf0fa1798a3)" style="fill: none; stroke: #686868; stroke-width: 0.780415"/>
+    <path d="M 712.993814 207.41299
+L 660.64495 222.14497
+" clip-path="url(#pf0fa1798a3)" style="fill: none; stroke: #686868; stroke-width: 0.741037"/>
+    <path d="M 712.993814 207.41299
+L 633.268136 184.952533
+" clip-path="url(#pf0fa1798a3)" style="fill: none; stroke: #686868; stroke-width: 0.735311"/>
+    <path d="M 674.644649 179.790527
+L 765.342678 181.632024
+" clip-path="url(#pf0fa1798a3)" style="fill: none; stroke: #686868; stroke-width: 0.77076"/>
+    <path d="M 692.054268 117.442681
+L 765.342678 132.174661
+" clip-path="url(#pf0fa1798a3)" style="fill: none; stroke: #686868; stroke-width: 0.878224"/>
+    <path d="M 692.054268 117.442681
+L 634.470518 124.808671
+" clip-path="url(#pf0fa1798a3)" style="fill: none; stroke: #686868; stroke-width: 0.824134"/>
+    <path d="M 692.054268 117.442681
+L 665.879836 132.174661
+" clip-path="url(#pf0fa1798a3)" style="fill: none; stroke: #686868; stroke-width: 0.821271"/>
+    <path d="M 684.635686 71.405242
+L 647.123986 67.355075
+" clip-path="url(#pf0fa1798a3)" style="fill: none; stroke: #686868; stroke-width: 0.761406"/>
+    <path d="M 668.607814 303.244942
+L 708.412434 282.939717
+" clip-path="url(#pf0fa1798a3)" style="fill: none; stroke: #686868; stroke-width: 0.803584"/>
+    <path d="M 668.607814 303.244942
+L 623.812281 285.257267
+" clip-path="url(#pf0fa1798a3)" style="fill: none; stroke: #686868; stroke-width: 0.803465"/>
+    <path d="M 668.607814 303.244942
+L 628.927141 323.544173
+" clip-path="url(#pf0fa1798a3)" style="fill: none; stroke: #686868; stroke-width: 0.797844"/>
+    <path d="M 668.607814 303.244942
+L 713.527986 321.231808
+" clip-path="url(#pf0fa1798a3)" style="fill: none; stroke: #686868; stroke-width: 0.74419"/>
+    <path d="M 770.450846 381.096529
+L 805.384403 363.727247
+" clip-path="url(#pf0fa1798a3)" style="fill: none; stroke: #686868; stroke-width: 0.801891"/>
+    <path d="M 805.384403 363.727247
+L 840.381502 346.326371
+" clip-path="url(#pf0fa1798a3)" style="fill: none; stroke: #686868; stroke-width: 0.751088"/>
+    <path d="M 805.427436 301.272861
+L 825.10701 284.231467
+" clip-path="url(#pf0fa1798a3)" style="fill: none; stroke: #686868; stroke-width: 0.764097"/>
+    <path d="M 805.427436 301.272861
+L 830.55276 317.035479
+" clip-path="url(#pf0fa1798a3)" style="fill: none; stroke: #686868; stroke-width: 0.740351"/>
+    <path d="M 805.427436 301.272861
+L 760.535129 302.627328
+" clip-path="url(#pf0fa1798a3)" style="fill: none; stroke: #686868; stroke-width: 0.733921"/>
+    <path d="M 647.123986 67.355075
+L 634.470518 55.198936
+" clip-path="url(#pf0fa1798a3)" style="fill: none; stroke: #686868; stroke-width: 0.746135"/>
+    <path d="M 660.64495 222.14497
+L 634.470518 240.559946
+" clip-path="url(#pf0fa1798a3)" style="fill: none; stroke: #686868; stroke-width: 0.756833"/>
+    <path d="M 765.022174 411.860647
+L 845.788993 411.860647
+" clip-path="url(#pf0fa1798a3)" style="fill: none; stroke: #686868; stroke-width: 0.73478"/>
+   </g>
+   <g id="PathCollection_2">
+    <g clip-path="url(#pf0fa1798a3)">
+     <use xlink:href="#m4f7525ca3c" x="812.456655" y="89.820217" style="fill: #ffffff; stroke: #444444; stroke-width: 0.7"/>
+     <use xlink:href="#m4f7525ca3c" x="723.463587" y="78.771232" style="fill: #ffffff; stroke: #444444; stroke-width: 0.7"/>
+     <use xlink:href="#m4f7525ca3c" x="704.553895" y="367.620311" style="fill: #ffffff; stroke: #444444; stroke-width: 0.7"/>
+     <use xlink:href="#m4f7525ca3c" x="630.517645" y="381.532587" style="fill: #ffffff; stroke: #444444; stroke-width: 0.7"/>
+     <use xlink:href="#m4f7525ca3c" x="723.463587" y="102.7107" style="fill: #ffffff; stroke: #444444; stroke-width: 0.7"/>
+     <use xlink:href="#m4f7525ca3c" x="712.993814" y="207.41299" style="fill: #ffffff; stroke: #444444; stroke-width: 0.7"/>
+     <use xlink:href="#m4f7525ca3c" x="674.644649" y="179.790527" style="fill: #ffffff; stroke: #444444; stroke-width: 0.7"/>
+     <use xlink:href="#m4f7525ca3c" x="692.054268" y="117.442681" style="fill: #ffffff; stroke: #444444; stroke-width: 0.7"/>
+     <use xlink:href="#m4f7525ca3c" x="765.342678" y="132.174661" style="fill: #ffffff; stroke: #444444; stroke-width: 0.7"/>
+     <use xlink:href="#m4f7525ca3c" x="634.470518" y="124.808671" style="fill: #ffffff; stroke: #444444; stroke-width: 0.7"/>
+     <use xlink:href="#m4f7525ca3c" x="665.879836" y="132.174661" style="fill: #ffffff; stroke: #444444; stroke-width: 0.7"/>
+     <use xlink:href="#m4f7525ca3c" x="765.342678" y="181.632024" style="fill: #ffffff; stroke: #444444; stroke-width: 0.7"/>
+     <use xlink:href="#m4f7525ca3c" x="684.635686" y="71.405242" style="fill: #ffffff; stroke: #444444; stroke-width: 0.7"/>
+     <use xlink:href="#m4f7525ca3c" x="668.607814" y="303.244942" style="fill: #ffffff; stroke: #444444; stroke-width: 0.7"/>
+     <use xlink:href="#m4f7525ca3c" x="708.412434" y="282.939717" style="fill: #ffffff; stroke: #444444; stroke-width: 0.7"/>
+     <use xlink:href="#m4f7525ca3c" x="623.812281" y="285.257267" style="fill: #ffffff; stroke: #444444; stroke-width: 0.7"/>
+     <use xlink:href="#m4f7525ca3c" x="770.450846" y="381.096529" style="fill: #ffffff; stroke: #444444; stroke-width: 0.7"/>
+     <use xlink:href="#m4f7525ca3c" x="805.384403" y="363.727247" style="fill: #ffffff; stroke: #444444; stroke-width: 0.7"/>
+     <use xlink:href="#m4f7525ca3c" x="628.927141" y="323.544173" style="fill: #ffffff; stroke: #444444; stroke-width: 0.7"/>
+     <use xlink:href="#m4f7525ca3c" x="828.161314" y="115.601183" style="fill: #ffffff; stroke: #444444; stroke-width: 0.7"/>
+     <use xlink:href="#m4f7525ca3c" x="634.470518" y="201.888497" style="fill: #ffffff; stroke: #444444; stroke-width: 0.7"/>
+     <use xlink:href="#m4f7525ca3c" x="805.427436" y="301.272861" style="fill: #ffffff; stroke: #444444; stroke-width: 0.7"/>
+     <use xlink:href="#m4f7525ca3c" x="825.10701" y="284.231467" style="fill: #ffffff; stroke: #444444; stroke-width: 0.7"/>
+     <use xlink:href="#m4f7525ca3c" x="647.123986" y="67.355075" style="fill: #ffffff; stroke: #444444; stroke-width: 0.7"/>
+     <use xlink:href="#m4f7525ca3c" x="660.64495" y="222.14497" style="fill: #ffffff; stroke: #444444; stroke-width: 0.7"/>
+     <use xlink:href="#m4f7525ca3c" x="634.470518" y="240.559946" style="fill: #ffffff; stroke: #444444; stroke-width: 0.7"/>
+     <use xlink:href="#m4f7525ca3c" x="630.517645" y="353.708036" style="fill: #ffffff; stroke: #444444; stroke-width: 0.7"/>
+     <use xlink:href="#m4f7525ca3c" x="840.381502" y="346.326371" style="fill: #ffffff; stroke: #444444; stroke-width: 0.7"/>
+     <use xlink:href="#m4f7525ca3c" x="634.470518" y="55.198936" style="fill: #ffffff; stroke: #444444; stroke-width: 0.7"/>
+     <use xlink:href="#m4f7525ca3c" x="713.527986" y="321.231808" style="fill: #ffffff; stroke: #444444; stroke-width: 0.7"/>
+     <use xlink:href="#m4f7525ca3c" x="830.55276" y="317.035479" style="fill: #ffffff; stroke: #444444; stroke-width: 0.7"/>
+     <use xlink:href="#m4f7525ca3c" x="633.268136" y="184.952533" style="fill: #ffffff; stroke: #444444; stroke-width: 0.7"/>
+     <use xlink:href="#m4f7525ca3c" x="765.022174" y="411.860647" style="fill: #ffffff; stroke: #444444; stroke-width: 0.7"/>
+     <use xlink:href="#m4f7525ca3c" x="845.788993" y="411.860647" style="fill: #ffffff; stroke: #444444; stroke-width: 0.7"/>
+     <use xlink:href="#m4f7525ca3c" x="760.535129" y="302.627328" style="fill: #ffffff; stroke: #444444; stroke-width: 0.7"/>
+    </g>
+   </g>
+   <g id="text_43">
+    <text style="font: 7px 'DejaVu Sans', sans-serif; text-anchor: middle" x="812.456655" y="80.07178" transform="rotate(-0 812.456655 80.07178)">coriander</text>
+   </g>
+   <g id="text_44">
+    <text style="font: 7px 'DejaVu Sans', sans-serif; text-anchor: middle" x="723.463587" y="69.022795" transform="rotate(-0 723.463587 69.022795)">turmeric</text>
+   </g>
+   <g id="text_45">
+    <text style="font: 7px 'DejaVu Sans', sans-serif; text-anchor: middle" x="704.553895" y="357.871874" transform="rotate(-0 704.553895 357.871874)">ketchup</text>
+   </g>
+   <g id="text_46">
+    <text style="font: 7px 'DejaVu Sans', sans-serif" transform="translate(604.760379 395.400915)">worcestershire</text>
+    <text style="font: 7px 'DejaVu Sans', sans-serif" transform="translate(620.253348 403.239384)">sauce</text>
+   </g>
+   <g id="text_47">
+    <text style="font: 7px 'DejaVu Sans', sans-serif; text-anchor: middle" x="728.361737" y="115.924276" transform="rotate(-0 728.361737 115.924276)">cumin</text>
+   </g>
+   <g id="text_48">
+    <text style="font: 7px 'DejaVu Sans', sans-serif" transform="translate(701.187876 221.281318)">baking</text>
+    <text style="font: 7px 'DejaVu Sans', sans-serif" transform="translate(704.662173 229.119787)">soda</text>
+   </g>
+   <g id="text_49">
+    <text style="font: 7px 'DejaVu Sans', sans-serif; text-anchor: middle" x="674.644649" y="170.042089" transform="rotate(-0 674.644649 170.042089)">buttermilk</text>
+   </g>
+   <g id="text_50">
+    <text style="font: 7px 'DejaVu Sans', sans-serif; text-anchor: middle" x="681.421768" y="109.259067" transform="rotate(-0 681.421768 109.259067)">cilantro</text>
+   </g>
+   <g id="text_51">
+    <text style="font: 7px 'DejaVu Sans', sans-serif; text-anchor: middle" x="765.342678" y="122.426224" transform="rotate(-0 765.342678 122.426224)">jalapeno</text>
+   </g>
+   <g id="text_52">
+    <text style="font: 7px 'DejaVu Sans', sans-serif; text-anchor: middle" x="634.470518" y="115.060233" transform="rotate(-0 634.470518 115.060233)">lime</text>
+   </g>
+   <g id="text_53">
+    <text style="font: 7px 'DejaVu Sans', sans-serif; text-anchor: middle" x="665.879836" y="145.786224" transform="rotate(-0 665.879836 145.786224)">avocado</text>
+   </g>
+   <g id="text_54">
+    <text style="font: 7px 'DejaVu Sans', sans-serif; text-anchor: middle" x="765.342678" y="171.883587" transform="rotate(-0 765.342678 171.883587)">baking powder</text>
+   </g>
+   <g id="text_55">
+    <text style="font: 7px 'DejaVu Sans', sans-serif; text-anchor: middle" x="684.635686" y="61.656804" transform="rotate(-0 684.635686 61.656804)">ginger</text>
+   </g>
+   <g id="text_56">
+    <text style="font: 7px 'DejaVu Sans', sans-serif; text-anchor: middle" x="668.607814" y="284.496504" transform="rotate(-0 668.607814 284.496504)">cinnamon</text>
+   </g>
+   <g id="text_57">
+    <text style="font: 7px 'DejaVu Sans', sans-serif; text-anchor: middle" x="708.412434" y="273.19128" transform="rotate(-0 708.412434 273.19128)">nutmeg</text>
+   </g>
+   <g id="text_58">
+    <text style="font: 7px 'DejaVu Sans', sans-serif; text-anchor: middle" x="623.812281" y="275.50883" transform="rotate(-0 623.812281 275.50883)">applesauce</text>
+   </g>
+   <g id="text_59">
+    <text style="font: 7px 'DejaVu Sans', sans-serif; text-anchor: middle" x="770.450846" y="394.708092" transform="rotate(-0 770.450846 394.708092)">bay leaf</text>
+   </g>
+   <g id="text_60">
+    <text style="font: 7px 'DejaVu Sans', sans-serif; text-anchor: middle" x="810.399022" y="376.940823" transform="rotate(-0 810.399022 376.940823)">thyme</text>
+   </g>
+   <g id="text_61">
+    <text style="font: 7px 'DejaVu Sans', sans-serif; text-anchor: middle" x="628.927141" y="337.155735" transform="rotate(-0 628.927141 337.155735)">allspice</text>
+   </g>
+   <g id="text_62">
+    <text style="font: 7px 'DejaVu Sans', sans-serif; text-anchor: middle" x="828.161314" y="105.852746" transform="rotate(-0 828.161314 105.852746)">chili</text>
+   </g>
+   <g id="text_63">
+    <text style="font: 7px 'DejaVu Sans', sans-serif; text-anchor: middle" x="634.470518" y="215.50006" transform="rotate(-0 634.470518 215.50006)">oats</text>
+   </g>
+   <g id="text_64">
+    <text style="font: 7px 'DejaVu Sans', sans-serif; text-anchor: middle" x="796.212436" y="293.089247" transform="rotate(-0 796.212436 293.089247)">carrot</text>
+   </g>
+   <g id="text_65">
+    <text style="font: 7px 'DejaVu Sans', sans-serif; text-anchor: middle" x="825.10701" y="274.483029" transform="rotate(-0 825.10701 274.483029)">rib</text>
+   </g>
+   <g id="text_66">
+    <text style="font: 7px 'DejaVu Sans', sans-serif; text-anchor: middle" x="647.123986" y="80.966637" transform="rotate(-0 647.123986 80.966637)">soy sauce</text>
+   </g>
+   <g id="text_67">
+    <text style="font: 7px 'DejaVu Sans', sans-serif; text-anchor: middle" x="655.898209" y="212.794519" transform="rotate(-0 655.898209 212.794519)">cocoa</text>
+   </g>
+   <g id="text_68">
+    <text style="font: 7px 'DejaVu Sans', sans-serif; text-anchor: middle" x="634.470518" y="254.171508" transform="rotate(-0 634.470518 254.171508)">extract</text>
+   </g>
+   <g id="text_69">
+    <text style="font: 7px 'DejaVu Sans', sans-serif; text-anchor: middle" x="630.517645" y="367.319598" transform="rotate(-0 630.517645 367.319598)">mustard</text>
+   </g>
+   <g id="text_70">
+    <text style="font: 7px 'DejaVu Sans', sans-serif; text-anchor: middle" x="840.381502" y="336.577934" transform="rotate(-0 840.381502 336.577934)">rosemary</text>
+   </g>
+   <g id="text_71">
+    <text style="font: 7px 'DejaVu Sans', sans-serif; text-anchor: middle" x="634.470518" y="45.450498" transform="rotate(-0 634.470518 45.450498)">cornstarch</text>
+   </g>
+   <g id="text_72">
+    <text style="font: 7px 'DejaVu Sans', sans-serif; text-anchor: middle" x="713.527986" y="334.84337" transform="rotate(-0 713.527986 334.84337)">raisins</text>
+   </g>
+   <g id="text_73">
+    <text style="font: 7px 'DejaVu Sans', sans-serif; text-anchor: middle" x="839.97026" y="308.851865" transform="rotate(-0 839.97026 308.851865)">celery</text>
+   </g>
+   <g id="text_74">
+    <text style="font: 7px 'DejaVu Sans', sans-serif; text-anchor: middle" x="633.268136" y="175.204095" transform="rotate(-0 633.268136 175.204095)">walnuts</text>
+   </g>
+   <g id="text_75">
+    <text style="font: 7px 'DejaVu Sans', sans-serif; text-anchor: middle" x="765.022174" y="425.472209" transform="rotate(-0 765.022174 425.472209)">basil</text>
+   </g>
+   <g id="text_76">
+    <text style="font: 7px 'DejaVu Sans', sans-serif; text-anchor: middle" x="845.788993" y="402.112209" transform="rotate(-0 845.788993 402.112209)">oregano</text>
+   </g>
+   <g id="text_77">
+    <text style="font: 7px 'DejaVu Sans', sans-serif; text-anchor: middle" x="760.535129" y="292.87889" transform="rotate(-0 760.535129 292.87889)">cabbage</text>
+   </g>
+   <g id="text_78">
+    <text style="font: 11px 'DejaVu Sans', sans-serif; text-anchor: start" x="568.23318" y="12.678281" transform="rotate(-0 568.23318 12.678281)">(B) Food</text>
+   </g>
+  </g>
+  <g id="legend_1">
+   <g id="text_79">
+    <text style="font: 8px 'DejaVu Sans', sans-serif; text-anchor: start" x="418.785625" y="480.184031" transform="rotate(-0 418.785625 480.184031)">Co-occurrence ratio</text>
+   </g>
+   <g id="line2d_1">
+    <path d="M 385.899375 489.126531
+L 393.899375 489.126531
+L 401.899375 489.126531
+" style="fill: none; stroke: #686868; stroke-width: 0.734375; stroke-linecap: square"/>
+   </g>
+   <g id="text_80">
+    <text style="font: 8px 'DejaVu Sans', sans-serif; text-anchor: start" x="408.299375" y="491.926531" transform="rotate(-0 408.299375 491.926531)">5×</text>
+   </g>
+   <g id="line2d_2">
+    <path d="M 436.093125 489.126531
+L 444.093125 489.126531
+L 452.093125 489.126531
+" style="fill: none; stroke: #686868; stroke-width: 1.4375; stroke-linecap: square"/>
+   </g>
+   <g id="text_81">
+    <text style="font: 8px 'DejaVu Sans', sans-serif; text-anchor: start" x="458.493125" y="491.926531" transform="rotate(-0 458.493125 491.926531)">20×</text>
+   </g>
+   <g id="line2d_3">
+    <path d="M 491.376875 489.126531
+L 499.376875 489.126531
+L 507.376875 489.126531
+" style="fill: none; stroke: #686868; stroke-width: 2.375; stroke-linecap: square"/>
+   </g>
+   <g id="text_82">
+    <text style="font: 8px 'DejaVu Sans', sans-serif; text-anchor: start" x="513.776875" y="491.926531" transform="rotate(-0 513.776875 491.926531)">40×</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pd06260460d">
+   <rect x="4.32" y="18.678281" width="533.210571" height="422.496"/>
+  </clipPath>
+  <clipPath id="pf0fa1798a3">
+   <rect x="568.23318" y="18.678281" width="344.00682" height="422.496"/>
+  </clipPath>
+ </defs>
+</svg>
