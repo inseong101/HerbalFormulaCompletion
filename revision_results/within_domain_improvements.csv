@@ -1,0 +1,5 @@
+﻿domain,method,method_Hit_at_10_pct,Popularity_Hit_at_10_pct,improvement_over_Popularity_pp,interval_type,interval_lower_pp,interval_upper_pp,positive_cohorts,total_cohorts
+herbal,mean_conditional,50.983227011427125,31.2982728132164,19.684954198210725,"95% paired formula-cluster bootstrap CI, conditional on fixed folds",18.714434657745738,20.65179177385847,1,1
+herbal,mean_jaccard,51.8356799247339,31.2982728132164,20.537407111517503,"95% paired formula-cluster bootstrap CI, conditional on fixed folds",19.309480239483527,21.77137612735943,1,1
+food,mean_conditional,43.74741798856772,37.40976081656714,6.337657172000576,empirical 2.5th-97.5th percentile across 100 matched samples (not a CI),5.601440810444999,7.213120305656725,100,100
+food,mean_jaccard,42.60724281660382,37.40976081656714,5.19748200003668,empirical 2.5th-97.5th percentile across 100 matched samples (not a CI),4.298238597130957,6.269065214699661,100,100
