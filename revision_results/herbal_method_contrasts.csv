@@ -1,0 +1,4 @@
+﻿method_1,method_2,difference_method_2_minus_method_1_pp,ci_95_lower_pp,ci_95_upper_pp,bootstrap_replicates,bootstrap_seed,bootstrap_unit
+popularity,mean_conditional,19.684954198210846,18.714434657745738,20.65179177385847,20000,20261214,"paired unique composition, stratified by fixed test fold"
+popularity,mean_jaccard,20.53740711151759,19.309480239483527,21.77137612735943,20000,20261214,"paired unique composition, stratified by fixed test fold"
+mean_conditional,mean_jaccard,0.8524529133067449,0.09830397072815274,1.6073109615624797,20000,20261214,"paired unique composition, stratified by fixed test fold"
