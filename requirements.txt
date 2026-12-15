@@ -1,0 +1,5 @@
+matplotlib>=3.9,<4
+tqdm>=4.66,<5
+inflect>=7.6,<8
+numba>=0.61,<0.68
+networkx>=3.4,<4

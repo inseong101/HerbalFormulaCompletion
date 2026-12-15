@@ -1,0 +1,3 @@
+﻿domain,source_records,eligible_source_records,matched_compositions_per_evaluation_cohort,full_eligible_unique_compositions,full_eligible_unique_ingredient_labels,mean_training_candidate_vocabulary_per_fold,candidate_vocabulary_summary,heldout_target_coverage_pct,frequency_gini,top10_occurrence_share_pct,most_frequent_ingredient,most_frequent_ingredient_prevalence_pct
+herbal,3078,2992,2009,2009,621,580.4,range 570–593 across 5 folds,97.9262426444226,0.8219254579201134,30.299008833409363,감초,54.04411764705882
+food,1029720,921925,2009,770473,1482,616.296,SD 10.53 across 100 means of 5 folds; sample-mean range 592.6–646.8,97.92510689713683,0.9194417140625211,36.14464496665323,salt,40.08818504759064

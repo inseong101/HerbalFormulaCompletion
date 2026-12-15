@@ -1,0 +1,4 @@
+﻿method,eligible_compositions,hit_at_10,ci_95_lower,ci_95_upper,bootstrap_replicates,bootstrap_seed,bootstrap_unit
+popularity,2009,0.3129827281321632,0.30243195640949444,0.32384986034014956,20000,20261214,"unique composition, stratified by fixed test fold"
+mean_conditional,2009,0.5098322701142717,0.498675959033335,0.5212649012564237,20000,20261214,"unique composition, stratified by fixed test fold"
+mean_jaccard,2009,0.5183567992473391,0.505661803048692,0.5310188063256412,20000,20261214,"unique composition, stratified by fixed test fold"

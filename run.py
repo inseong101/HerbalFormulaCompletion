@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Reproduce preprocessing and a shared training randomization for prediction and pair maps.
 
-Local setup: python -m pip install "matplotlib>=3.9,<4" "tqdm>=4.66,<5" "numba>=0.61,<0.68" "networkx>=3.4,<4"
+Local setup: python -m pip install -r requirements.txt
 Run: python run.py
 Training-only control after evaluation: python run.py --predictive-null-only --predictive-draws 20
 Generated tables and counts are written to work/.
@@ -40,6 +40,7 @@ import re
 import random
 import tarfile
 import unicodedata
+from importlib.metadata import version as package_version
 from collections import Counter, defaultdict
 from contextlib import contextmanager
 from itertools import combinations
@@ -48,6 +49,7 @@ from pathlib import Path
 import matplotlib as mpl
 mpl.use("Agg")
 import matplotlib.pyplot as plt
+import inflect
 from tqdm import tqdm
 
 
@@ -220,25 +222,47 @@ def cluster_ingredients(counts):
     return clustered_counts, clusters
 
 
+def singularize_ingredient_head(ingredient, inflector):
+    """Singularize the final ingredient head using English inflection rules."""
+    parts = ingredient.split("_")
+    if not parts or not parts[-1]:
+        return ingredient
+    singular = inflector.singular_noun(parts[-1])
+    if not singular or singular == parts[-1]:
+        return ingredient
+    parts[-1] = singular.replace(" ", "_")
+    return "_".join(parts)
+
+
 def remove_plurals(counts, clusters):
+    """Merge observed plural aliases into observed singular ingredient keys.
+
+    A morphology library proposes the singular form. The merge is applied only
+    when that singular key is also present in the observed vocabulary, matching
+    the original preprocessing rule while covering irregular forms such as
+    leaves -> leaf.
+    """
+    inflector = inflect.engine()
     deletions = []
+    mappings = []
     for ingredient, count in list(counts.items()):
         if not ingredient:
             deletions.append(ingredient)
-        elif ingredient.endswith("es") and ingredient[:-2] in counts:
-            singular = ingredient[:-2]
+            continue
+        singular = singularize_ingredient_head(ingredient, inflector)
+        if singular != ingredient and singular in counts:
             counts[singular] += count
             clusters[singular].extend(clusters[ingredient])
-            deletions.append(ingredient)
-        elif ingredient.endswith("s") and ingredient[:-1] in counts:
-            singular = ingredient[:-1]
-            counts[singular] += count
-            clusters[singular].extend(clusters[ingredient])
+            mappings.append({
+                "canonical_ingredient": singular,
+                "plural_ingredient": ingredient,
+                "training_occurrence_count": count,
+            })
             deletions.append(ingredient)
     for ingredient in deletions:
         del counts[ingredient]
         del clusters[ingredient]
-    return counts, clusters
+    return counts, clusters, mappings
 
 
 def write_csv(path, fields, rows):
@@ -272,7 +296,9 @@ def preprocess_food(layers, detections, output_dir, ingredient_threshold=10):
     for ingredient in BASE_WORDS:
         counts.setdefault(ingredient, 1)
     canonical_counts, clusters = cluster_ingredients(counts)
-    canonical_counts, clusters = remove_plurals(canonical_counts, clusters)
+    canonical_counts, clusters, plural_mappings = remove_plurals(
+        canonical_counts, clusters
+    )
     canonical_counts = {
         name: count for name, count in canonical_counts.items()
         if count >= ingredient_threshold
@@ -344,6 +370,12 @@ def preprocess_food(layers, detections, output_dir, ingredient_threshold=10):
         mapping_rows,
     )
     write_csv(
+        output_dir / "plural_normalization.csv",
+        ("canonical_ingredient", "plural_ingredient", "training_occurrence_count"),
+        sorted(plural_mappings,
+               key=lambda row: (row["canonical_ingredient"], row["plural_ingredient"])),
+    )
+    write_csv(
         output_dir / "unique_compositions.csv",
         ("composition_id", "weight", "ingredient_count", "ingredients",
          "example_recipe_id", "example_title", "example_partition"),
@@ -368,6 +400,8 @@ def preprocess_food(layers, detections, output_dir, ingredient_threshold=10):
         "excluded_by_final_eligibility": dropped,
         "canonical_ingredients": len(canonical_counts),
         "aliases": len(alias_to_canonical),
+        "plural_normalization_library": f"inflect {package_version('inflect')}",
+        "plural_mappings_merged": len(plural_mappings),
         "raw_valid_ingredient_occurrences_in_source_recipes": raw_occurrences,
         "mapped_ingredient_occurrences": mapped_occurrences,
         "mapping_coverage": mapped_occurrences / raw_occurrences,
@@ -856,6 +890,77 @@ def evaluate_cohort(task):
     return fold_rows, audit
 
 
+def formula_cluster_bootstrap(composition_results_path, replicates=20000, seed=20261214):
+    """Bootstrap whole formulas, stratified by their fixed test fold.
+
+    All N-1 prediction cases derived from a composition remain in one cluster.
+    Method contrasts are paired by resampling the same compositions.
+    """
+    import numpy as np
+
+    by_composition = defaultdict(dict)
+    folds = {}
+    with gzip.open(composition_results_path, "rt", encoding="utf-8") as handle:
+        for row in csv.DictReader(handle):
+            composition_id = row["composition_id"]
+            by_composition[composition_id][row["method"]] = float(row["performance"])
+            folds[composition_id] = int(row["fold"])
+
+    models = EVALUATION_MODELS
+    composition_ids = sorted(by_composition)
+    if not composition_ids or any(set(by_composition[key]) != set(models)
+                                  for key in composition_ids):
+        raise ValueError("Each herbal composition must have results for all methods")
+    values = np.asarray([[by_composition[key][model] for model in models]
+                         for key in composition_ids], dtype=np.float64)
+    fold_indices = [np.asarray([i for i, key in enumerate(composition_ids)
+                                if folds[key] == fold], dtype=np.int64)
+                    for fold in sorted(set(folds.values()))]
+    if any(len(indices) == 0 for indices in fold_indices):
+        raise ValueError("Every cross-validation fold must contain herbal compositions")
+
+    rng = np.random.default_rng(seed)
+    bootstrap = np.empty((replicates, len(models)), dtype=np.float64)
+    for b in range(replicates):
+        sampled = np.concatenate([
+            rng.choice(indices, size=len(indices), replace=True)
+            for indices in fold_indices
+        ])
+        bootstrap[b] = values[sampled].mean(axis=0)
+
+    point = values.mean(axis=0)
+    intervals = np.percentile(bootstrap, [2.5, 97.5], axis=0)
+    method_rows = [{
+        "method": model,
+        "eligible_compositions": len(composition_ids),
+        "hit_at_10": float(point[i]),
+        "ci_95_lower": float(intervals[0, i]),
+        "ci_95_upper": float(intervals[1, i]),
+        "bootstrap_replicates": replicates,
+        "bootstrap_seed": seed,
+        "bootstrap_unit": "unique composition, stratified by fixed test fold",
+    } for i, model in enumerate(models)]
+
+    contrast_rows = []
+    for first in range(len(models)):
+        for second in range(first + 1, len(models)):
+            difference = bootstrap[:, second] - bootstrap[:, first]
+            ci = np.percentile(difference, [2.5, 97.5])
+            contrast_rows.append({
+                "method_1": models[first],
+                "method_2": models[second],
+                "difference_method_2_minus_method_1_pp": float(
+                    (point[second] - point[first]) * 100
+                ),
+                "ci_95_lower_pp": float(ci[0] * 100),
+                "ci_95_upper_pp": float(ci[1] * 100),
+                "bootstrap_replicates": replicates,
+                "bootstrap_seed": seed,
+                "bootstrap_unit": "paired unique composition, stratified by fixed test fold",
+            })
+    return method_rows, contrast_rows
+
+
 def evaluate_all(work_dir, workers=2):
     """Evaluate the herbal cohort and every saved matched food sample."""
     from concurrent.futures import ProcessPoolExecutor, as_completed
@@ -898,6 +1003,13 @@ def evaluate_all(work_dir, workers=2):
     (out / "metadata.json").write_text(json.dumps(metadata, indent=2) + "\n")
     print("Evaluating herbal cohort...", flush=True)
     fold_rows, audit = evaluate_cohort(("herbal", 0, herbs, "herbs", out / "cohorts/herbal_000", 20260812))
+    herbal_uncertainty, herbal_contrasts = formula_cluster_bootstrap(
+        out / "cohorts/herbal_000/composition_results.csv.gz"
+    )
+    write_csv(out / "herbal_cluster_bootstrap.csv", tuple(herbal_uncertainty[0]),
+              herbal_uncertainty)
+    write_csv(out / "herbal_method_contrasts.csv", tuple(herbal_contrasts[0]),
+              herbal_contrasts)
     audits = [audit]
     print("Herbal cohort complete. Evaluating 100 food samples...", flush=True)
     tasks = [("food", rep, rows, "ingredients", out / f"cohorts/food_{rep:03d}", 20260812)
@@ -928,11 +1040,14 @@ def evaluate_all(work_dir, workers=2):
     for condition in EVALUATION_CONDITIONS:
         for model in EVALUATION_MODELS:
             h = next(r for r in sample_rows if r["domain"] == "herbal" and r["condition"] == condition and r["method"] == model)
+            h_ci = next(r for r in herbal_uncertainty if r["method"] == model)
             f = [r for r in sample_rows if r["domain"] == "food" and r["condition"] == condition and r["method"] == model]
             a = np.array([r["performance"] for r in f])
             summary.append({"condition": condition, "method": model, "metric": h["metric"],
                 "eligible_unique_per_cohort": h["eligible_unique"], "excluded_unique_per_cohort": h["excluded_unique"],
                 "herbal_performance": h["performance"], "food_mean": float(a.mean()),
+                "herbal_ci_95_lower": h_ci["ci_95_lower"],
+                "herbal_ci_95_upper": h_ci["ci_95_upper"],
                 "food_sd": float(a.std(ddof=1)), "food_p2_5": float(np.percentile(a, 2.5)),
                 "food_p97_5": float(np.percentile(a, 97.5)),
                 "herbal_target_coverage": h["target_coverage"],
@@ -943,6 +1058,11 @@ def evaluate_all(work_dir, workers=2):
     (out / "audit.json").write_text(json.dumps(audits, indent=2) + "\n")
     metadata.update(status="complete", evaluated_cohorts=len(audits), fold_result_rows=len(fold_rows),
                     sample_result_rows=len(sample_rows), reference_ranking_checks=sum(r["reference_ranking_checks"] for r in audits))
+    metadata["herbal_confidence_intervals"] = (
+        "95% percentile intervals from a stratified paired cluster bootstrap resampling "
+        "whole unique compositions within their fixed test folds; all N-1 cases per "
+        "composition remain together; 20,000 replicates; conditional on the fixed folds"
+    )
     (out / "metadata.json").write_text(json.dumps(metadata, indent=2) + "\n")
     make_evaluation_figure(summary, ROOT / "figures")
     print("Complete: work/evaluation/summary.csv and figures/Figure2_recommendation_performance.png", flush=True)
@@ -956,6 +1076,8 @@ def make_evaluation_figure(summary, output_dir):
     models = ("popularity", "mean_conditional", "mean_jaccard")
     rows = [next(r for r in summary if r["condition"] == "N-1" and r["method"] == m) for m in models]
     herbal = [100 * float(r["herbal_performance"]) for r in rows]
+    herbal_errors = [[v - 100 * float(r["herbal_ci_95_lower"]) for v, r in zip(herbal, rows)],
+                     [100 * float(r["herbal_ci_95_upper"]) - v for v, r in zip(herbal, rows)]]
     food = [100 * float(r["food_mean"]) for r in rows]
     errors = [[v - 100 * float(r["food_p2_5"]) for v,r in zip(food,rows)],
               [100 * float(r["food_p97_5"]) - v for v,r in zip(food,rows)]]
@@ -964,7 +1086,9 @@ def make_evaluation_figure(summary, output_dir):
                          "axes.spines.right": False, "svg.fonttype": "none", "svg.hashsalt": "HerbalFormulaCompletion"}):
         fig, ax = plt.subplots(figsize=(7.2, 3.6))
         width = .32
-        ax.bar([i-width/2 for i in range(3)], herbal, width, color="#222222", edgecolor="#222222", linewidth=.5, label="Herbal")
+        ax.bar([i-width/2 for i in range(3)], herbal, width, color="#222222", edgecolor="#222222", linewidth=.5,
+               label="Herbal", yerr=herbal_errors,
+               error_kw={"elinewidth": .7, "capsize": 3, "capthick": .7, "ecolor": "#222222"})
         ax.bar([i+width/2 for i in range(3)], food, width, color="#bdbdbd", edgecolor="#555555", linewidth=.5,
                label="Food", yerr=errors, error_kw={"elinewidth": .7, "capsize": 3, "capthick": .7, "ecolor": "#555555"})
         ax.set_xticks(range(3), ["Popularity", "Mean conditional\nprobability", "Mean pairwise\nJaccard"])
@@ -976,7 +1100,8 @@ def make_evaluation_figure(summary, output_dir):
         structure_save(fig, output_dir, "Figure2_recommendation_performance")
     caption = ("Fig. 2. Ingredient recommendation performance in herbal formulas and matched food samples. Each ingredient in every composition was withheld once, "
                "with all remaining ingredients provided as input. Hit@10 was averaged first within each composition and then equally across all 2,009 compositions. "
-               "Black bars show herbal performance; gray bars show mean performance across 100 matched food samples. "
+               "Black bars show herbal performance with 95% percentile confidence intervals from a stratified paired cluster bootstrap resampling whole compositions within fixed test folds; "
+               "all leave-one-ingredient-out cases from each composition were kept together. Gray bars show mean performance across 100 matched food samples. "
                "Food error bars represent empirical 2.5th–97.5th percentiles across samples, not confidence intervals.")
     (output_dir / "Figure2_caption.txt").write_text(caption + "\n", encoding="utf-8")
     for path in output_dir.glob("Figure*.svg"):
@@ -1706,7 +1831,7 @@ def draw_relationship_map(displayed, cohorts, figures):
     positions=[];max_ratio=max(r['ratio'] for rows in displayed.values() for r in rows)
     with mpl.rc_context({'font.family':'sans-serif','font.sans-serif':['DejaVu Sans'],
             'font.size':8,'svg.fonttype':'none','svg.hashsalt':'HFC-ratio-atlas'}):
-        fig,axes=plt.subplots(1,2,figsize=(10.4,7.2), gridspec_kw={'width_ratios':[1.55,1]})
+        fig,axes=plt.subplots(1,2,figsize=(13.0,7.2), gridspec_kw={'width_ratios':[1.55,1]})
         panel_geometry=[]
         for ax,domain,title in zip(axes,('herbal','food'),('(A) Herbal','(B) Food')):
             rows=displayed[domain];graph,pos,height=relationship_positions(rows, wide=domain=='food')
@@ -1718,8 +1843,9 @@ def draw_relationship_map(displayed, cohorts, figures):
             labels={x:'\n'.join(textwrap.wrap(ingredient_display_name(x), width=14 if domain=='herbal' else 19,
                          break_long_words=False, break_on_hyphens=False)) for x in graph}
             if domain=='food':labels['baking_soda']='baking\nsoda'
+            label_fontsize = 7 if domain == 'food' else 8
             texts={name:ax.annotate(labels[name],pos[name],xytext=(0,0),
-                      textcoords='offset points',ha='center',va='center',fontsize=8,
+                      textcoords='offset points',ha='center',va='center',fontsize=label_fontsize,
                       annotation_clip=False) for name in graph}
             ax.set_xlim(-.65,15.9) if domain=='herbal' else ax.set_xlim(-.9,7.15)
             ax.set_ylim(-height-.2,.8);ax.axis('off');ax.set_title(title,loc='left',fontsize=11)

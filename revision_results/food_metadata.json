@@ -1,0 +1,22 @@
+{
+  "source": "Recipe1M det_ingrs.json + layer1.json",
+  "method": "Inverse Cooking build_vocab.py-compatible preprocessing",
+  "source_records": 1029720,
+  "raw_ingredient_count_eligible_recipes": 1001749,
+  "excluded_by_raw_ingredient_count": 27971,
+  "excluded_by_instruction_criteria": 87472,
+  "first_pass_eligible_recipes": 914277,
+  "included_recipes_after_canonical_mapping": 921925,
+  "excluded_by_final_eligibility": 107795,
+  "canonical_ingredients": 1482,
+  "aliases": 15254,
+  "plural_normalization_library": "inflect 7.6.0",
+  "plural_mappings_merged": 226,
+  "raw_valid_ingredient_occurrences_in_source_recipes": 9373674,
+  "mapped_ingredient_occurrences": 9362765,
+  "mapping_coverage": 0.9988362087266957,
+  "unique_compositions": 770473,
+  "duplicate_recipe_compositions": 151452,
+  "ingredient_frequency_threshold_train_only": 10,
+  "duplicate_policy": "merge identical complete standardized ingredient sets and preserve source count as weight"
+}
