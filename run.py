@@ -1617,9 +1617,7 @@ def make_predictive_null_figure(output, figures):
                          'font.size': 9, 'axes.linewidth': .8, 'axes.spines.top': False,
                          'axes.spines.right': False, 'svg.fonttype': 'path',
                          'svg.hashsalt': 'HerbalFormulaCompletion'}):
-        # Stack panels vertically so long method labels do not collide when
-        # GitHub scales the SVG into its narrow file preview.
-        fig, axes = plt.subplots(2, 1, figsize=(7.2, 5.2), sharex=True, sharey=True)
+        fig, axes = plt.subplots(1, 2, figsize=(7.2, 3.4), sharey=True)
         for ax, domain, title in zip(axes, ('herbal', 'food'), ('(A) Herbal', '(B) Food')):
             selected = [next(r for r in summary if r['domain']==domain and r['method']==m) for m in EVALUATION_MODELS]
             original = [100*float(r['observed']) for r in selected]
@@ -1629,13 +1627,11 @@ def make_predictive_null_figure(output, figures):
             ax.bar(x+width/2, shuffled, width, color='#bdbdbd', edgecolor='#555555', linewidth=.5,
                    label='Randomized')
             ax.set_title(title, loc='left')
-            ax.set_xticks(x, ['Popularity','Mean conditional\nprobability','Mean pairwise\nJaccard'], fontsize=8)
+            ax.set_xticks(x, ['Popularity','Conditional\nprobability','Pairwise\nJaccard'], fontsize=7.5)
             ax.set_ylim(0,65);ax.set_yticks(np.arange(0,61,10))
-            ax.set_xlim(-.55, 2.55)
         axes[0].set_ylabel('Hit@10 (%)')
         axes[0].legend(frameon=False, loc='upper left', fontsize=8)
-        axes[1].set_ylabel('Hit@10 (%)')
-        fig.tight_layout(h_pad=1.3)
+        fig.tight_layout()
         structure_save(fig, figures, 'Figure4_training_randomization')
     draws = int(json.loads((output/'metadata.json').read_text())['draws'])
     caption = ('Fig. 4. Recommendation performance with original and randomized training data. '
