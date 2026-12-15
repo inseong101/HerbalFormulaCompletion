@@ -1444,9 +1444,11 @@ def make_frequency_figure(work_dir, figures):
             ax.set_xlabel('Ingredient frequency rank'); ax.set_title(title,loc='left')
         axes[0].set_ylabel('Source records (%)')
         fig.tight_layout();structure_save(fig,figures,'Figure3_ingredient_frequency')
+    herbal_total = next(r['source_records'] for r in frequencies if r['domain']=='herbal')
+    food_total = next(r['source_records'] for r in frequencies if r['domain']=='food')
     caption3=('Fig. 3. Ingredient rank–frequency distributions in herbal formulas and food recipes. (A) Herbal formulas. (B) Food recipes. Both axes use logarithmic scales. '
         'Each domain is shown by one line retaining source-record multiplicities. '
-        'The denominator is 2,992 herbal source records or 921,927 food source records, respectively. '
+        f'The denominator is {herbal_total:,} herbal source records or {food_total:,} food recipe records, respectively. '
         'The full food source pool is used here, not the matched samples.')
     (figures/'Figure3_caption.txt').write_text(caption3+'\n')
     print('Frequency distribution complete',flush=True)
